@@ -1,0 +1,226 @@
+/*
+ * Gruvbox Theme for Waybar
+ * With smooth transitions for the active workspace indicator.
+*/
+
+/* -- Gruvbox Color Palette -- */
+@define-color bg0      #282828;
+@define-color bg1      #3c3836;
+@define-color bg_visual #504945; /* For selected elements */
+@define-color fg0      #ebdbb2;
+@define-color red      #cc241d;
+@define-color green    #98971a;
+@define-color yellow   #d79921;
+@define-color blue     #458588;
+@define-color purple   #b16286;
+@define-color aqua     #689d6a;
+@define-color orange   #d65d0e;
+
+/* Global Styling */
+* {
+  border: none;
+  font-family: "JetBrainsMono Nerd Font";
+  font-weight: bold;
+  font-size: 14.7px;
+  min-height: 14.7px;
+  color: @fg0;
+}
+
+window#waybar {
+  background: transparent;
+}
+
+window#waybar > box {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+/* Tooltip Styling */
+tooltip {
+  color: @fg0;
+  background: @bg1;
+  border: solid;
+  border-width: 1px;
+  border-radius: 10px;
+  border-color: @blue;
+}
+
+/* General Module Styling */
+#idle_inhibitor,
+#workspaces,
+#window,
+#custom-cpuinfo,
+#memory,
+#custom-cpu,
+#clock,
+#custom-wifi,
+#network,
+#tray,
+#privacy,
+#language,
+#pulseaudio,
+#custom-backlight,
+#battery,
+#custom-power {
+  opacity: 1;
+  background-color: @bg1;
+  padding-right: 3.5px;
+  padding-left: 3.5px;
+  margin-right: 3px;
+  margin-left: 3px;
+  border: solid;
+  border-width: 1px;
+  border-color: @bg1;
+  border-radius: 9px;
+  text-shadow: 0px 0px 2px rgba(22, 22, 22, 0.8);
+}
+
+/* --- WORKSPACE ANIMATION CHANGES START HERE --- */
+
+/* Workspace Button */
+#workspaces button {
+  color: @fg0;
+  background-color: transparent;
+  border-radius: 8px;
+  box-shadow: none;
+  margin: 2px 0px;
+  padding: 0px 6px; /* Added some padding for a better look */
+  /* This is the most important part: apply transition to the base button */
+  transition: all 0.3s ease-in-out;
+}
+
+/* Hover Effect for Workspace Buttons */
+#workspaces button:hover {
+  color: @fg0;
+  background: @bg_visual;
+  box-shadow: none;
+}
+
+/* Active Workspace Button */
+#workspaces button.active {
+  color: @bg0;
+  background: @aqua;
+  text-shadow: 0px 0px 2px rgba(22, 22, 22, 0.6);
+  margin: 2px;
+  padding: 0px 10px; /* Slightly more padding when active */
+}
+
+/* --- WORKSPACE ANIMATION CHANGES END HERE --- */
+
+
+/* -- Left Modules -- */
+#idle_inhibitor {
+  margin-left: 10px;
+  padding: 0 8px;
+}
+
+#workspaces {
+  background: @bg1;
+}
+
+#window {
+  background: @bg1;
+  padding: 0 10px;
+}
+
+/* -- Central Modules -- */
+#custom-cpu {
+  color: @yellow;
+}
+
+#custom-cpuinfo {
+  color: @orange;
+}
+
+#memory {
+  color: @green;
+}
+
+#clock.time {
+  color: @aqua;
+}
+
+#clock.date {
+  color: @blue;
+}
+
+#custom-wifi {
+  color: @fg0;
+  padding: 0 6px;
+}
+
+/* -- Right Modules -- */
+#network {
+  color: @fg0;
+  padding: 0 8px;
+}
+
+#tray {
+  padding: 0 8px;
+}
+
+#tray menu {
+  background-color: @bg1;
+  border-radius: 10px;
+  border: 1px solid @blue;
+}
+
+#tray menu menuitem:hover {
+  background-color: @bg_visual;
+}
+
+#privacy {
+  padding: 0 8px;
+}
+
+#language {
+  color: @red;
+}
+
+#pulseaudio {
+  color: @blue;
+}
+
+#pulseaudio.muted {
+    color: @red;
+}
+
+#custom-backlight {
+  color: @yellow;
+}
+
+#battery {
+  color: @green;
+  padding: 0 6px;
+}
+
+#battery.warning {
+  color: @yellow;
+}
+
+#battery.critical, #battery.charging.critical {
+  color: @red;
+  animation-name: blink;
+  animation-duration: 0.5s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@keyframes blink {
+  to {
+    color: @bg1;
+  }
+}
+
+#custom-power {
+  color: @fg0;
+  background-color: @red;
+  margin-right: 10px;
+  padding: 0 8px;
+  border-radius: 9px;
+}
+
+#custom-power:hover {
+  background-color: @orange;
+}
